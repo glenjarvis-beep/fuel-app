@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Fuel</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAE90lEQVR42q2XTYwUVRDHf/Vef8zMzuwXMO66yAKybmI0QDxwAE8kGk2MhhijiYkH8cLBj7sHPHjyQDSiJ4xHiYlgPOiNCzHx4Mrixo81CCgSXdzd2VmGmZ7u98rD9CriwHbidtKZ7unX1VX/V/Wv+gu9wwJuZGTkHlV9RVWfAKYAYWMOBX4Skc9E5O3l5eVf174paxdDQ0OHgHdEZEJVC1mV3L2CyxERVPU34OWVlZVPACsAw8PDTwKne8Y0y526Y/Q2MCTtDATiUoDLfBEUnIgE+f1TjUbjUxkZGbnHe/81sBnw+cfXjbzR6DD9wCgiwg/fLjI8XCqKhAMM8Kcx5iEbRdFRY8zB/EFQdEMfeXqS19/bx6PPTNJcTrk0v1o0YUyORM17j43j+H1gOH+wDuzCaiPlyRfu5a0PHkZioVILOfTsLn65tMq5L69RHghQv3465L9jRkR25H+sG4DLlEo14NDhXax0EtLEkyaelU7CocO7qFQDXFZoH6SXk7LDFK0jY4QbrZS9++vc9+AwnbbHGDAGOm3PfQ8Os3d/nRutFGOKV29hB8T0ENh3cIwotqRdR1SyRKX8OrbsOziGyxQxxQkioCBgzkGlGrJn/xa6iaN+V5nvZpcAuH/3KJ3EsWf/FirVEOdykHWDEBARuh3HxI4Btk/XcJnn+NHzHHnsDEceO8Pxo+dxmWf7dI2JHQN0Ow4R2bgtEIE0cUxODTI+WuWLk5d5940Z2q2Mdivj3Tdm+OLkZcZHq0xODZImDhE21gGvyvTuEZx6Tp24QCmOCEIhCIVSHHHqxAWceqZ3j+BVCztQjHi8Yq1h74E6c3OLfP/NEqWy/bvkSmXL998sMTe3yN4Ddaw1qNeNQUAEnOvV/+RUjbOfX6XdzjD2nxCNFdrtjLOfX2VyqtbjA1cMBVMkAbNU2TxWZnA0YubsAtbIv3hfFawRZs4uMDgasXmsTJZqoUQ0RSgrTTzbdtVI2p752WXisuVmhL1CXLbMzy6TtHtr08QX6g2mCAdk3rNtqsYfV1os/t4hDC23ehCGlsXfO/xxpcW2qRqZ94XGmUIOKMrWnVUuzzdJuhmmT8M2FpJuxuX5Jlt3VlF0YxzQ3E59a4WLPzZ75Kb9e7QCF39sUt9a6RHhRjCheqUUB9TvrjA/28CK6WtYFawY5mcb1O+uUIqDQqVYwIFeggVWWPitRRDe/pUgNL01VojLtshccGcHRCDLPEObYhTl2tU2YWjoN7SqKmFouHa1jaIMbYrJMr8uF6yLgHOeodGYpONpNrpYK7ffAis0G12STu8d5/z/RUBIu8qW8TKt1ZR2K8MEggh9TxMI7VZGazVly3iZtLs+GQVFmlB9okxzuUvqHN4pzvVPLmshdY7mcpf6RLlQUwpU9aKIbL9lWPwXBwwMhiwtdCiVg795vr8DQtINWFroMDAY3okLNM+bSwFwWkReywVJ8F8eEqq1kBdffYDHn9tOEJnbTzoCWdczfleV42+eQ27PRE5EAlU9HVhrj3nvn8+FibtZmKiHKDJc+fk6n350go75RTlgVfWqt/bYusJMBNo3HN2uK6xUFYgiy7li765Y/pKsiDg1Rnqb5EONwq0lPvXcjROoQgVoSa7zLNQVF+VrVJ1KuB6riPvyf1uG1kTtBBMn/c7JAAAAABJRU5ErkJggg==">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAADqElEQVR42u3dPXLUQBCA0Zkp5zqCj+OYkzrmOBxBJzARVRvg/bNW09P9XkQCaFUf7dYITG8BbNv21Vjevu999jV0AZMp8C5iMsXdRUymuLuQyRT2EDOZDgO6kMk0rYeYyTStu5DJNK2HmMk0rYeYyRT1EDOZoh5iJlPUQ8xkinqImUxRDzGTKerhNpHJMJ3JNKWHmMkUtZXjJL///HITZq0cprOYV53SQ8xkitrKceJ0Nqlfr5vOc9aMj/dPN+kgl3/d1ISetDOb1iZ02oc/0/q4Cd3FPC9kYR8ftaAnRyzuY4O2Q5PKMJ3jTWcPjY/717AJTb4JTczJaUoLmuK6/Tn+xHTiYUIjaKLus3ZpQSNoELR1w9ohaBC0yWhKCxpBg6CtG9YOQYOgQdDJvrRbOwSNoEHQIGg7qj1a0CBoBG3dcK2C5tLH+6d/6CroPDH/78cIeumYRX0O35fjBTvpvdH6NrzHe3ML2rSoLn+OBzxBLxvytV9H2Hbo5WO2Pgg67P7s2gVtOpvSgs4as6gFDYJeYXKa0oIu+1DlwVDQS0xMU1rQCBoEbd2wdgjaw5TPIujC09mUFjSCBkGX2Dkjfam/51qq79EmNIIGQS8o4smC0w5BI2gQ9FJunQZE/tJ+69oqn3SY0AgaBA2CjrmjukZBg6BfpcIpQNWTDhMaQdufXaugQdAgaARdx7Wn/xV30mvXXPGkw4RG0CBoEDQI+vCHK9cuaBD0q1U8xqr2mU1oBA2C9lDlMwgaBI2gQdAg6Fkqf3usSp+9/ITOdDrgpEPQCBoEDYIGQRd/iKr+YFgiaP8Hdp17YOVA0CBoEDQIGkHXk/l4q/LRnQmNoEHQIOif85aw1r0woRE0CDqQCsdaVY/uTGgEDYIGQYOgEXROXqrUuycmNIJeWaXz2Ypn0SY0ggZBg6BB0AgaBB2alyo1740JjaBXVfFFQ7XPbEKTK+h937vbQAb7vncTGisHCBrOCtoeTYb9ubXW3ip9aC9brBywZtDWDlZfN9JOaKtF3Xtk5SBv0NYOVl43TGjyrxymNKtO528ntKhZMebWWvs23G3bvtw2Vgt6PPoTIGrMNx8KRc1KMd8MGlYzfvonAqJM57sntKhZIeaHVg5REz3mh3doURM55qceCkVN1JifClrURI356aBFTcSYW7vy6vsRXpMzO+QfT2jTmmgxHzahTWuiDMMR/QIR89QJbVozc+idNk3FLeIzfp8p64G4RZwqaIEL+FX+AtDCg3vadBxYAAAAAElFTkSuQmCC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #242424;
+    --border: #2e2e2e;
+    --text: #f0f0f0;
+    --muted: #888;
+    --dim: #555;
+    --accent: #c8f060;
+    --accent-dim: #a0c040;
+    --accent-dark: #1e2a08;
+    --red: #ff5f5f;
+    --amber: #ffb340;
+    --green: #c8f060;
+    --font: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+    --r: 14px;
+    --rr: 20px;
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 16px;
+    overflow: hidden;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 430px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* ---- Header ---- */
+  .header {
+    padding: 52px 20px 16px;
+    background: var(--bg);
+    flex-shrink: 0;
+  }
+  .header-row { display: flex; align-items: flex-end; justify-content: space-between; }
+  .app-name {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .date-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+    margin-top: 2px;
+  }
+  .settings-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+
+  /* ---- Meter ---- */
+  .meter-section {
+    padding: 0 20px 20px;
+    flex-shrink: 0;
+  }
+  .meter-nums {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .meter-consumed {
+    font-size: 38px;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    font-family: var(--mono);
+    transition: color 0.4s;
+  }
+  .meter-goal-text {
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .meter-bar-bg {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .meter-bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 0.5s cubic-bezier(.4,0,.2,1), background-color 0.4s;
+    background: var(--accent);
+  }
+  .meter-footer {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 6px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  /* ---- Tabs ---- */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    padding: 0 20px 12px;
+    flex-shrink: 0;
+  }
+  .tab {
+    flex: 1;
+    padding: 9px 0;
+    border-radius: var(--r);
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    background: var(--accent);
+    color: #0f0f0f;
+    border-color: var(--accent);
+  }
+
+  /* ---- Scrollable content ---- */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 20px 100px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* ---- Day view ---- */
+  .meal-slot { margin-bottom: 20px; }
+  .slot-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .slot-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-family: var(--mono);
+  }
+  .slot-kcal {
+    font-size: 11px;
+    color: var(--dim);
+    font-family: var(--mono);
+    margin-left: auto;
+  }
+  .slot-items { display: flex; flex-direction: column; gap: 6px; }
+  .day-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 14px;
+    animation: slideIn 0.2s ease;
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .day-item-icon { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+  .day-item-name { flex: 1; font-size: 14px; font-weight: 500; }
+  .day-item-cal { font-size: 13px; color: var(--muted); font-family: var(--mono); flex-shrink: 0; }
+  .day-item-remove {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--surface2);
+    color: var(--dim);
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .day-item-remove:active { background: var(--red); color: white; transform: scale(0.9); }
+  .slot-empty {
+    padding: 14px;
+    border: 1px dashed var(--border);
+    border-radius: var(--r);
+    text-align: center;
+    font-size: 13px;
+    color: var(--dim);
+  }
+
+  /* ---- Library view ---- */
+  .search-wrap { margin-bottom: 12px; position: relative; }
+  .search-input {
+    width: 100%;
+    padding: 11px 14px 11px 38px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input::placeholder { color: var(--dim); }
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--dim);
+    font-size: 15px;
+    pointer-events: none;
+  }
+
+  .lib-section { margin-bottom: 18px; }
+  .lib-section-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-family: var(--mono);
+    margin-bottom: 8px;
+  }
+  .lib-items { display: flex; flex-direction: column; gap: 6px; }
+  .lib-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+    position: relative;
+    overflow: hidden;
+  }
+  .lib-item:active { background: var(--surface2); }
+  .lib-item-icon { font-size: 20px; width: 28px; text-align: center; flex-shrink: 0; }
+  .lib-item-info { flex: 1; min-width: 0; }
+  .lib-item-name { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .lib-item-meta { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-top: 2px; }
+  .lib-item-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .add-btn {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--accent-dark);
+    border: 1px solid var(--accent-dim);
+    color: var(--accent);
+    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .add-btn:active { background: var(--accent); color: #0f0f0f; transform: scale(0.9); }
+  .del-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: none;
+    border: none;
+    color: var(--dim);
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .del-btn:active { color: var(--red); transform: scale(0.9); }
+
+  /* ---- FAB ---- */
+  .fab {
+    position: fixed;
+    bottom: 24px;
+    right: calc(50% - 215px + 20px);
+    max-right: 20px;
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #0f0f0f;
+    border: none;
+    font-size: 26px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(200,240,96,0.3);
+    transition: all 0.2s;
+    z-index: 100;
+  }
+  .fab:active { transform: scale(0.92); }
+
+  /* ---- Bottom sheet ---- */
+  .sheet-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .sheet-overlay.open { opacity: 1; pointer-events: all; }
+  .sheet {
+    position: fixed;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%) translateY(100%);
+    width: 100%;
+    max-width: 430px;
+    background: var(--surface);
+    border-radius: 24px 24px 0 0;
+    padding: 0 20px 40px;
+    z-index: 201;
+    transition: transform 0.3s cubic-bezier(.4,0,.2,1);
+  }
+  .sheet.open { transform: translateX(-50%) translateY(0); }
+  .sheet-handle {
+    width: 36px; height: 4px;
+    background: var(--border);
+    border-radius: 100px;
+    margin: 12px auto 20px;
+  }
+  .sheet-title { font-size: 17px; font-weight: 600; margin-bottom: 20px; letter-spacing: -0.02em; }
+
+  .form-group { margin-bottom: 14px; }
+  .form-label { font-size: 12px; color: var(--muted); font-family: var(--mono); margin-bottom: 6px; display: block; text-transform: uppercase; letter-spacing: 0.06em; }
+  .form-input {
+    width: 100%;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--r);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-row { display: flex; gap: 10px; }
+  .form-row .form-group { flex: 1; }
+
+  .icon-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .icon-option {
+    height: 44px;
+    border-radius: var(--r);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 20px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .icon-option.selected { border-color: var(--accent); background: var(--accent-dark); }
+
+  .type-picker { display: flex; gap: 8px; }
+  .type-option {
+    flex: 1;
+    padding: 10px 0;
+    border-radius: var(--r);
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    font-family: var(--font);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .type-option.selected { border-color: var(--accent); background: var(--accent-dark); color: var(--accent); }
+
+  .btn-primary {
+    width: 100%;
+    padding: 15px;
+    background: var(--accent);
+    color: #0f0f0f;
+    border: none;
+    border-radius: var(--r);
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 0.15s;
+    letter-spacing: -0.01em;
+  }
+  .btn-primary:active { transform: scale(0.98); background: var(--accent-dim); }
+
+  /* Settings sheet */
+  .settings-row {
+    display: flex; align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-label { flex: 1; font-size: 15px; }
+  .settings-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .settings-input-wrap { display: flex; align-items: center; gap: 8px; }
+  .goal-input {
+    width: 80px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 15px;
+    text-align: center;
+    outline: none;
+  }
+  .goal-input:focus { border-color: var(--accent); }
+  .clear-btn {
+    width: 100%;
+    padding: 14px;
+    background: none;
+    border: 1px solid #3a1a1a;
+    border-radius: var(--r);
+    color: var(--red);
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 16px;
+    transition: all 0.15s;
+  }
+  .clear-btn:active { background: #3a1a1a; }
+
+  .empty-state {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--dim);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .empty-icon { font-size: 40px; margin-bottom: 12px; display: block; }
+
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    z-index: 300;
+    opacity: 0;
+    transition: all 0.25s;
+    pointer-events: none;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="header-row">
+      <div>
+        <div class="app-name">fuel</div>
+        <div class="date-label" id="dateLabel"></div>
+      </div>
+      <button class="settings-btn" onclick="openSettings()" aria-label="Settings">⚙</button>
+    </div>
+  </div>
+
+  <div class="meter-section">
+    <div class="meter-nums">
+      <div class="meter-consumed" id="meterConsumed">0</div>
+      <div class="meter-goal-text" id="meterGoalText">/ 2000 kcal</div>
+    </div>
+    <div class="meter-bar-bg">
+      <div class="meter-bar-fill" id="meterFill" style="width:0%"></div>
+    </div>
+    <div class="meter-footer">
+      <span id="meterLeft">2000 remaining</span>
+      <span id="meterPct">0%</span>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('today')" id="tab-today">Today</button>
+    <button class="tab" onclick="switchTab('library')" id="tab-library">Library</button>
+  </div>
+
+  <div class="content" id="content"></div>
+</div>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="openAddSheet()" aria-label="Add meal">+</button>
+
+<!-- Add meal sheet -->
+<div class="sheet-overlay" id="addOverlay" onclick="closeAddSheet()"></div>
+<div class="sheet" id="addSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Add to library</div>
+  <div class="form-group">
+    <label class="form-label">Meal name</label>
+    <input class="form-input" id="newName" placeholder="e.g. Weetbix × 2 + milk" type="text">
+  </div>
+  <div class="form-row">
+    <div class="form-group">
+      <label class="form-label">Calories</label>
+      <input class="form-input" id="newCal" placeholder="380" type="number" inputmode="numeric">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Meal type</label>
+      <div class="type-picker" id="typePicker">
+        <div class="type-option selected" data-type="b" onclick="selectType('b')">Brekky</div>
+        <div class="type-option" data-type="l" onclick="selectType('l')">Lunch</div>
+        <div class="type-option" data-type="d" onclick="selectType('d')">Dinner</div>
+        <div class="type-option" data-type="s" onclick="selectType('s')">Snack</div>
+      </div>
+    </div>
+  </div>
+  <div class="form-group">
+    <label class="form-label">Icon</label>
+    <div class="icon-picker" id="iconPicker">
+      <div class="icon-option selected" data-icon="🥣" onclick="selectIcon('🥣')">🥣</div>
+      <div class="icon-option" data-icon="🍳" onclick="selectIcon('🍳')">🍳</div>
+      <div class="icon-option" data-icon="🥪" onclick="selectIcon('🥪')">🥪</div>
+      <div class="icon-option" data-icon="🥗" onclick="selectIcon('🥗')">🥗</div>
+      <div class="icon-option" data-icon="🍜" onclick="selectIcon('🍜')">🍜</div>
+      <div class="icon-option" data-icon="🥩" onclick="selectIcon('🥩')">🥩</div>
+      <div class="icon-option" data-icon="🍱" onclick="selectIcon('🍱')">🍱</div>
+      <div class="icon-option" data-icon="🍕" onclick="selectIcon('🍕')">🍕</div>
+      <div class="icon-option" data-icon="🍌" onclick="selectIcon('🍌')">🍌</div>
+      <div class="icon-option" data-icon="☕" onclick="selectIcon('☕')">☕</div>
+      <div class="icon-option" data-icon="🥤" onclick="selectIcon('🥤')">🥤</div>
+      <div class="icon-option" data-icon="🍫" onclick="selectIcon('🍫')">🍫</div>
+    </div>
+  </div>
+  <button class="btn-primary" onclick="saveNewMeal()">Save to library</button>
+</div>
+
+<!-- Settings sheet -->
+<div class="sheet-overlay" id="settingsOverlay" onclick="closeSettings()"></div>
+<div class="sheet" id="settingsSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Settings</div>
+  <div class="settings-row">
+    <div>
+      <div class="settings-label">Daily goal</div>
+      <div class="settings-sub">Target calories per day</div>
+    </div>
+    <div class="settings-input-wrap">
+      <input class="goal-input" id="goalInput" type="number" inputmode="numeric" value="2000" onchange="saveGoal(this.value)">
+      <span style="font-size:13px;color:var(--muted);">kcal</span>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;margin-top:16px;">
+    <button class="clear-btn" style="flex:1;margin-top:0;" onclick="exportLibrary()">📤 Export library</button>
+    <button class="clear-btn" style="flex:1;margin-top:0;" onclick="document.getElementById('importInput').click()">📥 Import library</button>
+  </div>
+  <input type="file" id="importInput" accept=".json" style="display:none" onchange="importLibrary(event)">
+  <button class="clear-btn" onclick="confirmClearDay()">🗑 Clear today's meals</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- State ----
+const DEFAULT_LIBRARY = [
+  { id: 1, name: 'Weetbix (2) + skim milk', cal: 230, type: 'b', icon: '🥣' },
+  { id: 2, name: 'Vegemite toast (2 slices)', cal: 180, type: 'b', icon: '🍳' },
+  { id: 3, name: 'Black coffee', cal: 5, type: 'b', icon: '☕' },
+  { id: 4, name: 'Banana', cal: 105, type: 's', icon: '🍌' },
+  { id: 5, name: 'Chicken salad wrap', cal: 380, type: 'l', icon: '🥪' },
+  { id: 6, name: 'Tuna + crackers', cal: 260, type: 'l', icon: '🍱' },
+  { id: 7, name: 'Chicken & veg stir fry', cal: 520, type: 'd', icon: '🍜' },
+  { id: 8, name: 'Spag bol (home made)', cal: 650, type: 'd', icon: '🍜' },
+  { id: 9, name: 'Greek yoghurt', cal: 120, type: 's', icon: '🥤' },
+  { id: 10, name: 'Apple', cal: 80, type: 's', icon: '🍌' },
+  { id: 11, name: 'Handful of almonds', cal: 170, type: 's', icon: '🍫' },
+];
+
+function load(key, def) {
+  try { const v = localStorage.getItem(key); return v !== null ? JSON.parse(v) : def; } catch { return def; }
+}
+function save(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch {} }
+
+let library = load('fuel_library', DEFAULT_LIBRARY);
+let dayMeals = load('fuel_today', []);
+let goal = load('fuel_goal', 2000);
+let nextId = load('fuel_next_id', 12);
+let activeTab = 'today';
+let selectedType = 'b';
+let selectedIcon = '🥣';
+let searchQuery = '';
+
+const typeMap = { b: 'Brekky', l: 'Lunch', d: 'Dinner', s: 'Snack' };
+const typeOrder = ['b', 'l', 'd', 's'];
+const typeEmoji = { b: '🌅', l: '☀️', d: '🌙', s: '🍎' };
+
+// ---- Date ----
+function formatDate() {
+  const d = new Date();
+  return d.toLocaleDateString('en-AU', { weekday: 'long', day: 'numeric', month: 'long' });
+}
+document.getElementById('dateLabel').textContent = formatDate();
+
+// ---- Meter ----
+function totalCal() { return dayMeals.reduce((s, m) => s + m.cal, 0); }
+
+function refreshMeter() {
+  const total = totalCal();
+  const pct = Math.min(100, Math.round(total / goal * 100));
+  const rem = goal - total;
+  document.getElementById('meterConsumed').textContent = total.toLocaleString();
+  document.getElementById('meterGoalText').textContent = '/ ' + goal.toLocaleString() + ' kcal';
+  document.getElementById('meterFill').style.width = pct + '%';
+  const fill = document.getElementById('meterFill');
+  const consumed = document.getElementById('meterConsumed');
+  if (total > goal) {
+    fill.style.backgroundColor = '#ff5f5f';
+    consumed.style.color = '#ff5f5f';
+  } else if (pct > 85) {
+    fill.style.backgroundColor = '#ffb340';
+    consumed.style.color = '#ffb340';
+  } else {
+    fill.style.backgroundColor = '#c8f060';
+    consumed.style.color = '#f0f0f0';
+  }
+  document.getElementById('meterLeft').textContent = total > goal
+    ? Math.abs(rem).toLocaleString() + ' over'
+    : rem.toLocaleString() + ' remaining';
+  document.getElementById('meterPct').textContent = pct + '%';
+}
+
+// ---- Tab switch ----
+function switchTab(tab) {
+  activeTab = tab;
+  document.getElementById('tab-today').classList.toggle('active', tab === 'today');
+  document.getElementById('tab-library').classList.toggle('active', tab === 'library');
+  render();
+}
+
+// ---- Render ----
+function render() {
+  if (activeTab === 'today') renderToday();
+  else renderLibrary();
+}
+
+function renderToday() {
+  const content = document.getElementById('content');
+  let html = '';
+  typeOrder.forEach(type => {
+    const meals = dayMeals.filter(m => m.type === type);
+    const slotCal = meals.reduce((s, m) => s + m.cal, 0);
+    html += `<div class="meal-slot">
+      <div class="slot-header">
+        <span style="font-size:14px">${typeEmoji[type]}</span>
+        <span class="slot-title">${typeMap[type]}</span>
+        ${slotCal > 0 ? `<span class="slot-kcal">${slotCal} kcal</span>` : ''}
+      </div>
+      <div class="slot-items">`;
+    if (meals.length === 0) {
+      html += `<div class="slot-empty">Nothing yet</div>`;
+    } else {
+      meals.forEach(m => {
+        html += `<div class="day-item">
+          <span class="day-item-icon">${m.icon}</span>
+          <span class="day-item-name">${m.name}</span>
+          <span class="day-item-cal">${m.cal}</span>
+          <button class="day-item-remove" onclick="removeFromDay('${m.dayIdx}')" aria-label="Remove">×</button>
+        </div>`;
+      });
+    }
+    html += `</div></div>`;
+  });
+  if (dayMeals.length === 0) {
+    html = `<div class="empty-state">
+      <span class="empty-icon">🍽</span>
+      Your day is empty.<br>Go to Library and tap + to add meals.
+    </div>`;
+  }
+  content.innerHTML = html;
+}
+
+function renderLibrary() {
+  const content = document.getElementById('content');
+  const q = searchQuery.toLowerCase();
+  let html = `<div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" placeholder="Search meals…" value="${q}" oninput="setSearch(this.value)" type="search">
+  </div>`;
+
+  typeOrder.forEach(type => {
+    let meals = library.filter(m => m.type === type);
+    if (q) meals = meals.filter(m => m.name.toLowerCase().includes(q));
+    if (meals.length === 0) return;
+    html += `<div class="lib-section">
+      <div class="lib-section-title">${typeEmoji[type]} ${typeMap[type]}</div>
+      <div class="lib-items">`;
+    meals.forEach(m => {
+      html += `<div class="lib-item">
+        <span class="lib-item-icon">${m.icon}</span>
+        <div class="lib-item-info">
+          <div class="lib-item-name">${m.name}</div>
+          <div class="lib-item-meta">${m.cal} kcal</div>
+        </div>
+        <div class="lib-item-actions">
+          <button class="del-btn" onclick="deleteMeal(${m.id}, event)" aria-label="Delete">🗑</button>
+          <button class="add-btn" onclick="addToDay(${m.id}, event)" aria-label="Add to today">+</button>
+        </div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  if (library.filter(m => !q || m.name.toLowerCase().includes(q)).length === 0) {
+    html += `<div class="empty-state">
+      <span class="empty-icon">📚</span>
+      ${q ? 'No meals match your search.' : 'Your library is empty. Tap + to add meals.'}
+    </div>`;
+  }
+  content.innerHTML = html;
+}
+
+// ---- Actions ----
+function addToDay(id, e) {
+  if (e) e.stopPropagation();
+  const m = library.find(x => x.id === id);
+  if (!m) return;
+  const entry = { ...m, dayIdx: Date.now() + '_' + Math.random() };
+  dayMeals.push(entry);
+  save('fuel_today', dayMeals);
+  refreshMeter();
+  showToast(m.icon + ' Added to today');
+  if (activeTab === 'library') renderLibrary();
+}
+
+function removeFromDay(idx) {
+  dayMeals = dayMeals.filter(m => String(m.dayIdx) !== String(idx));
+  save('fuel_today', dayMeals);
+  refreshMeter();
+  renderToday();
+}
+
+function deleteMeal(id, e) {
+  if (e) e.stopPropagation();
+  library = library.filter(m => m.id !== id);
+  save('fuel_library', library);
+  renderLibrary();
+  showToast('Meal removed from library');
+}
+
+function setSearch(val) {
+  searchQuery = val;
+  renderLibrary();
+}
+
+// ---- Add meal sheet ----
+function openAddSheet() {
+  document.getElementById('addSheet').classList.add('open');
+  document.getElementById('addOverlay').classList.add('open');
+  setTimeout(() => document.getElementById('newName').focus(), 300);
+}
+function closeAddSheet() {
+  document.getElementById('addSheet').classList.remove('open');
+  document.getElementById('addOverlay').classList.remove('open');
+  document.getElementById('newName').value = '';
+  document.getElementById('newCal').value = '';
+}
+
+function selectType(type) {
+  selectedType = type;
+  document.querySelectorAll('#typePicker .type-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.type === type);
+  });
+}
+function selectIcon(icon) {
+  selectedIcon = icon;
+  document.querySelectorAll('#iconPicker .icon-option').forEach(el => {
+    el.classList.toggle('selected', el.dataset.icon === icon);
+  });
+}
+
+function saveNewMeal() {
+  const name = document.getElementById('newName').value.trim();
+  const cal = parseInt(document.getElementById('newCal').value);
+  if (!name) { showToast('Please enter a meal name'); return; }
+  if (!cal || cal < 1) { showToast('Please enter calories'); return; }
+  const meal = { id: nextId++, name, cal, type: selectedType, icon: selectedIcon };
+  library.push(meal);
+  save('fuel_library', library);
+  save('fuel_next_id', nextId);
+  closeAddSheet();
+  showToast('✓ Saved to library');
+  if (activeTab === 'library') renderLibrary();
+}
+
+// ---- Settings sheet ----
+function openSettings() {
+  document.getElementById('goalInput').value = goal;
+  document.getElementById('settingsSheet').classList.add('open');
+  document.getElementById('settingsOverlay').classList.add('open');
+}
+function closeSettings() {
+  document.getElementById('settingsSheet').classList.remove('open');
+  document.getElementById('settingsOverlay').classList.remove('open');
+}
+function saveGoal(v) {
+  const g = parseInt(v);
+  if (g >= 500 && g <= 10000) {
+    goal = g;
+    save('fuel_goal', goal);
+    refreshMeter();
+  }
+}
+function confirmClearDay() {
+  if (confirm('Clear all of today\'s meals?')) {
+    dayMeals = [];
+    save('fuel_today', dayMeals);
+    refreshMeter();
+    closeSettings();
+    render();
+    showToast('Today cleared — fresh start!');
+  }
+}
+
+// ---- Toast ----
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ---- Export / Import ----
+function exportLibrary() {
+  const data = { version: 1, library, nextId, goal };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'fuel-library-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('✓ Library exported');
+}
+
+function importLibrary(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      const data = JSON.parse(ev.target.result);
+      if (!data.library || !Array.isArray(data.library)) throw new Error('Invalid file');
+      if (confirm('This will replace your current library (' + library.length + ' meals) with ' + data.library.length + ' meals from the backup. Continue?')) {
+        library = data.library;
+        nextId = data.nextId || (Math.max(...data.library.map(m => m.id)) + 1);
+        if (data.goal) { goal = data.goal; document.getElementById('goalInput').value = goal; save('fuel_goal', goal); }
+        save('fuel_library', library);
+        save('fuel_next_id', nextId);
+        refreshMeter();
+        render();
+        showToast('✓ Library restored — ' + library.length + ' meals');
+      }
+    } catch {
+      showToast('❌ Could not read that file');
+    }
+    e.target.value = '';
+  };
+  reader.readAsText(file);
+}
+
+// ---- Init ----
+refreshMeter();
+render();
+</script>
+</body>
+</html>
